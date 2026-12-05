@@ -11,6 +11,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { parseYamlSubset } from './yaml-subset.mjs';
 
+// The latest date it is anywhere at `now`: the date at UTC+14, where the day
+// starts first. A maintainer dates a section by the calendar where they are,
+// which in Taiwan is a day ahead of UTC for eight hours of every day, so a
+// check by UTC's date refused a section dated today there. A date past this
+// one is today nowhere.
+export function latestToday(now) {
+  return new Date(now.getTime() + 14 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
 export function releaseNotes(tag, version, changelog, today) {
   const tagged = /^v([0-9]+\.[0-9]+\.[0-9]+)$/.exec(tag);
   if (tagged === null) throw new Error(`the tag ${tag} is not v<major>.<minor>.<patch>`);
@@ -27,7 +36,7 @@ export function releaseNotes(tag, version, changelog, today) {
   }
   const day = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== date) throw new Error(`CHANGELOG.md's ${version} section is dated ${date}, which is no date`);
-  if (date > today) throw new Error(`CHANGELOG.md's ${version} section is dated ${date}, after today, ${today}`);
+  if (date > today) throw new Error(`CHANGELOG.md's ${version} section is dated ${date}, after today anywhere, ${today}`);
 
   const end = lines.findIndex((line, index) => index > at && line.startsWith('## '));
   const notes = lines.slice(at + 1, end === -1 ? lines.length : end).join('\n').trim();
@@ -41,7 +50,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
     const manifest = parseYamlSubset(readFileSync(join(root, 'extension.yml'), 'utf8'));
     const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
-    process.stdout.write(releaseNotes(tag, manifest.extension.version, changelog, new Date().toISOString().slice(0, 10)));
+    process.stdout.write(releaseNotes(tag, manifest.extension.version, changelog, latestToday(new Date())));
   } catch (caught) {
     console.error(`::error::${caught.message}`);
     process.exit(1);

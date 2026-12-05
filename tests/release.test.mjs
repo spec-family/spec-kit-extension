@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { releaseNotes } from '../scripts/check-release.mjs';
+import { latestToday, releaseNotes } from '../scripts/check-release.mjs';
 
 const changelog = [
   '# Changelog',
@@ -30,6 +30,17 @@ describe('a release', () => {
 
   test('reads a heading without brackets, as the family writes them', () => {
     assert.equal(releaseNotes('v1.0.0', '1.0.0', '## 1.0.0 - 2027-01-02\n\nDone.\n', '2027-01-02'), 'Done.\n');
+  });
+});
+
+describe("a release's today", () => {
+  test('is the date where the day starts first, so a section dated in Taiwan before 08:00 there is not after it', () => {
+    // 07:30 in Taipei (UTC+8) on 2026-12-07 is 23:30 UTC on 2026-12-06.
+    assert.equal(latestToday(new Date('2026-12-06T23:30:00Z')), '2026-12-07');
+    assert.equal(releaseNotes('v0.3.0', '0.3.0', '## [0.3.0] - 2026-12-07\n\nDone.\n', latestToday(new Date('2026-12-06T23:30:00Z'))), 'Done.\n');
+    // Not a day further: 2026-12-08 is today nowhere at that moment.
+    assert.equal(latestToday(new Date('2026-12-06T09:59:59Z')), '2026-12-06');
+    assert.equal(latestToday(new Date('2026-12-06T10:00:00Z')), '2026-12-07');
   });
 });
 
