@@ -4,6 +4,37 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.4.0] - 2026-12-07
+
+### Changed
+
+- **The tools are spec-graph 0.27.0 and spec-guard 0.36.0**, pinned by the
+  setup, the CI template and the fixture. The CI job's steps and exit codes
+  are the same; for what a Spec Kit project holds:
+  - A document whose status is `Deferred` is not in force for spec-guard:
+    its directives are read and not run, as a `Draft`'s are, and
+    `speckit.spec-family.guard` names it among those statuses. spec-graph
+    no longer reports a deferred document's open items as orphaned.
+  - Both tools read a status the same way: a bullet `* Status: superseded`,
+    as MADR 2 writes it, and a later line of a `## Status` section that
+    opens with `superseded`, `deprecated`, `rejected`, `archived` or
+    `deferred`. An ADR whose rules ran under such a line stops running
+    them; `ignoreStatus` still names the specs, so they run as before.
+  - spec-guard fails a rule whose target a link leads out of the
+    repository, and reads a target the disk spells in another case as
+    missing on every system, not only on Linux. `spec-guard -v` prints the
+    version; a script that used it for verbose output writes `--verbose`.
+  - spec-graph reads a Makefile that includes another, with the files it
+    includes, where it left such a Makefile alone, so a `make` command an
+    agent's context file, such as `CLAUDE.md`, names and none of them
+    declares is `missing-command`; an `@` import line in such a
+    file that names a missing file is `missing-import`, a warning. An empty anchor, `#`, is
+    the top of the document rather than a broken reference.
+  - Both tools' JSON reports take the family's shape, `schemaVersion` 2 and
+    `findings`: a script of the project's own that reads `--format json`
+    reads the new names. The job and the commands read only the `github`
+    format and the terminal's.
+
 ## [0.3.0] - 2026-11-14
 
 ### Changed
