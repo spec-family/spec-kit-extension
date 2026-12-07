@@ -21,8 +21,9 @@ comment such as `<!-- @assert-import-absence target="src/lib" module="src/cli" -
 - stands under the sentence that states it. spec-guard runs each directive
 against the code, the same way every time, and a rule the code has stopped
 keeping fails the build. Directives in a document whose status is `Draft`,
-`Proposed`, `Rejected`, `Deprecated`, `Superseded` or `Archived` are read and
-not run; any other status, or none, keeps them running. The specs are the
+`Proposed`, `Deferred`, `Rejected`, `Deprecated`, `Superseded` or
+`Archived` are read and not run; any other status, or none, keeps them
+running. The specs are the
 exception: Spec Kit writes each one `**Status**: Draft` and never changes
 the line, so `ignoreStatus` in `.spec-guard.json` names them, and their
 directives run whatever it says.
