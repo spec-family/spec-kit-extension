@@ -4,6 +4,29 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.5.0] - 2026-12-12
+
+### Changed
+
+- **The tools are spec-graph 0.28.0 and spec-guard 0.36.0**, pinned by the
+  setup, the CI template and the fixture; spec-guard is the one 0.4.0
+  pinned. The CI job's steps and exit codes are the same, and a project
+  that writes no row anchor sees no change. For what a Spec Kit project
+  holds:
+  - A row of a register the project configured in `.spec-graph.json` can
+    carry its key as an explicit anchor,
+    ``| <a id="refund-limit"></a>`refund-limit` |``, and a link to that
+    anchor now reaches the row, where it reached the file; the row keeps
+    its key without the element. A row whose anchor is not its key is
+    `mismatched-row-anchor`, a warning. The extension's template
+    configures no register, so this reaches only a project that added one.
+  - spec-graph's `"anchors": "rendered"`, or `--anchors rendered`, binds a
+    link only to an anchor GitHub renders, so a link such as
+    `spec.md#fr-001` to a requirement's `@spec-item` id, which the commands
+    teach, would be `broken-reference`. It is opt-in: the extension does
+    not turn it on, and its template, job and commands bind anchors as
+    before.
+
 ## [0.4.0] - 2026-12-07
 
 ### Changed
