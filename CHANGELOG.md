@@ -4,6 +4,35 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.7.0] - 2026-12-14
+
+### Changed
+
+- **The tools are spec-graph 0.30.0 and spec-guard 0.37.0**, pinned by the
+  setup, the CI template and the fixture. Both read a record's name as
+  spec-core's `records` module does, so a record can be named by a slug or
+  a date. The CI job's steps are the same, and the feature specs, plans and
+  tasks Spec Kit writes under `specs/NNN-name/` read as they did. For what
+  else a Spec Kit project holds:
+  - A file whose name opens with a date, such as
+    `docs/decisions/2026-11-11-x.md`, is a document of that whole name. It
+    was `ADR-2026`, so every dated record of one year was one document.
+    A heading or a title that is a whole slug, `## adr-7` or
+    `# adr-0007`, holds no number either. A link or citation that
+    reached such a record by the number it no longer has is
+    `broken-reference`, an error, so the job can fail where it passed.
+  - spec-graph warns of a file left out of the graph for an id another
+    already has, `duplicate-id`, and of a file whose slug name took a
+    number of no known family, `slug-read-as-number`. The template's job
+    does not run `--strict`, so these warn and do not fail it.
+  - A `Superseded by` line reads a link in it first, so a successor named
+    by a link or a record's name is read where none was, and one that names
+    nothing is `broken-reference`.
+  - spec-guard reads no date as a number: a dated file is no numbered
+    record, and a citation of a dated record by its year is now a ghost.
+    Its `cites` can name records by their files or their headings, which
+    the extension's template does not configure.
+
 ## [0.6.0] - 2026-12-13
 
 ### Changed
