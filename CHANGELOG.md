@@ -4,6 +4,32 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.6.0] - 2026-12-13
+
+### Changed
+
+- **The tools are spec-graph 0.29.0 and spec-guard 0.36.0**, pinned by the
+  setup, the CI template and the fixture; spec-guard is the one 0.5.0
+  pinned. The CI job's steps and exit codes are the same, and a project
+  that configures no register and leaves the anchor mode alone sees no
+  change. For what a Spec Kit project holds:
+  - A row of a register the project configured in `.spec-graph.json` takes
+    its phase from the term its status cell opens with, and nothing after
+    it is read: a row such as
+    `` done: [`x-fail-closed`](rules/x.md#x-fail-closed) `` was retired by
+    the word `closed` in its slug, and is now active. A row that opens
+    with no status term, `Partially accepted`, has no phase where it took
+    one from a later word. A document's `**Status**` line is read whole as
+    before, so the specs, plans and ADRs Spec Kit writes read as they did.
+    The extension's template configures no register, so this reaches only
+    a project that added one.
+  - spec-graph's opt-in `"anchors": "rendered"` binds a link only to what
+    GitHub and Forgejo render: a heading inside an HTML block, such as under
+    a `<details>` with no blank line before it, and an `id` on an element
+    the forges drop or show as text give no anchor, so a link to one is
+    `broken-reference` under the mode. The extension does not turn the mode
+    on, and its template, job and commands bind anchors as before.
+
 ## [0.5.0] - 2026-12-12
 
 ### Changed
