@@ -4,6 +4,27 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.8.0] - 2026-12-20
+
+### Changed
+
+- **The tool is spec-graph 0.31.0**, pinned by the setup, the CI template
+  and the fixture; spec-guard is the 0.37.0 that 0.7.0 pinned. The CI job's
+  steps and exit codes are the same, and the feature specs, plans and tasks
+  Spec Kit writes read as they did. For what else a Spec Kit project holds:
+  - Under `check --release`, `unmet-release-target`,
+    `malformed-release-target` and `duplicate-key` are errors whatever
+    `.spec-graph.json`'s `severities`, `strict`, a baseline or
+    `historyPatterns` say. A project that added a release step and lowered
+    one of them there now fails it: close or retarget the rows the release
+    waits on and give each row a key of its own, or pass
+    `--rule <rule>=warn` in the release step itself. The template's job
+    runs `check` without `--release`, which reads the configuration as
+    before.
+  - A `slug:` in front matter that only repeats the file's name no longer
+    silences `slug-read-as-number`, which warns. The template's job does
+    not run `--strict`, so it warns and does not fail it.
+
 ## [0.7.0] - 2026-12-14
 
 ### Changed
