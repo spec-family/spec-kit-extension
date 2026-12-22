@@ -28,7 +28,8 @@ what Spec Kit installs.
   - A pattern in `registers.files` led by `**` now matches under
     `node_modules/`, `vendor/`, `build/`, `dist/` and the other directories
     the walk skips by default: keep a copy there out with
-    `!**/node_modules/**` in `registers.files`.
+    `!**/<directory>/**` in `registers.files`, such as
+    `!**/node_modules/**`.
 
 ## [0.8.0] - 2026-12-20
 
