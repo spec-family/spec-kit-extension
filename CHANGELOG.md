@@ -8,12 +8,26 @@ what Spec Kit installs.
 
 ### Changed
 
-- **The tool is spec-graph 0.32.0**, pinned by the setup, the CI template
-  and the fixture; spec-guard is the 0.37.0 that 0.8.0 pinned. The CI job's
-  steps and exit codes are the same, and the feature specs, plans and tasks
-  Spec Kit writes read as they did. The template's `.spec-graph.json`
-  configures no `registers`, and what changed is for a project that added
-  them:
+- **The tools are spec-guard 0.38.0 and spec-graph 0.32.0**, pinned by the
+  setup, the CI template and the fixture. The CI job's steps and exit codes
+  are the same, and the feature specs, plans and tasks Spec Kit writes read
+  as they did.
+- **spec-guard 0.38.0 can turn the job's rules step red** over a constitution
+  or a document under `specs/` that passed:
+  - A `<!-- @...` comment left open over a rule is an `invalid-directive`,
+    whatever its kind, such as `<!-- @todo` or a requirement's
+    `<!-- @spec-item`, and so is a rule with no `-->` after it. The rules it
+    took in were not read before. Close it with `-->`, and a quote left open
+    in it, where the finding says. A `<!-- @todo` that names `<!-- @assert`
+    in its prose is refused too: name `@assert` without its `<!--`.
+  - A rule after an escaped example with no `-->` of its own, such as
+    `\<!-- @todo` in prose, is read now, and fails where the code breaks it.
+    Fix the code, or amend the rule.
+  - One rule stops without a finding: one with a code span between its
+    escaped `<!--` and its `@`. Search for it, and write a rule that is
+    meant without the backslash and the code span.
+- **spec-graph 0.32.0 changes what a project that added `registers` to the
+  template's `.spec-graph.json` sees**; the template configures none:
   - `spec-graph check` warns of a register in `registers.files` it did not
     read, `unread-register`, and of a table line in a register it counted no
     row on, `uncounted-register-row`. The template's job does not run

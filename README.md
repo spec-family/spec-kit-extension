@@ -80,7 +80,7 @@ Once the project's first feature has a spec, run the setup command in your
 agent, in its form of Spec Kit commands, `/speckit.spec-family.ci` or
 `/speckit-spec-family-ci`. It:
 
-1. installs spec-graph 0.32.0 and spec-guard 0.37.0 as devDependencies,
+1. installs spec-graph 0.32.0 and spec-guard 0.38.0 as devDependencies,
    pinned exactly, writing a minimal `package.json` first where the project
    has none;
 2. writes `.spec-graph.json` and `.spec-guard.json` from the templates, and
@@ -313,7 +313,7 @@ commit it runs on, and makes no release.
 | --- | --- |
 | This extension | 0.9.0 |
 | spec-graph, pinned by the setup | 0.32.0 |
-| spec-guard, pinned by the setup | 0.37.0 |
+| spec-guard, pinned by the setup | 0.38.0 |
 | Spec Kit | 1.4.0 or later, before 2.0.0 |
 | Node.js | 22 or later |
 
