@@ -4,6 +4,32 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.9.0] - 2026-12-22
+
+### Changed
+
+- **The tool is spec-graph 0.32.0**, pinned by the setup, the CI template
+  and the fixture; spec-guard is the 0.37.0 that 0.8.0 pinned. The CI job's
+  steps and exit codes are the same, and the feature specs, plans and tasks
+  Spec Kit writes read as they did. The template's `.spec-graph.json`
+  configures no `registers`, and what changed is for a project that added
+  them:
+  - `spec-graph check` warns of a register in `registers.files` it did not
+    read, `unread-register`, and of a table line in a register it counted no
+    row on, `uncounted-register-row`. The template's job does not run
+    `--strict`, so these warn and do not fail it.
+  - A release step, `check --release`, fails on both, whatever
+    `.spec-graph.json` or a baseline says, so one that passed can fail. Give
+    the register back to the run, give each row a key of its own, leave an
+    empty line under each table, and move a table that is no register's out
+    of the file, or pass `--rule <rule>=off` in the release step itself.
+    `duplicate-key` keeps its configured severity there again, and a row
+    left out for its key fails the step as `uncounted-register-row`.
+  - A pattern in `registers.files` led by `**` now matches under
+    `node_modules/`, `vendor/`, `build/`, `dist/` and the other directories
+    the walk skips by default: keep a copy there out with
+    `!**/node_modules/**` in `registers.files`.
+
 ## [0.8.0] - 2026-12-20
 
 ### Changed
