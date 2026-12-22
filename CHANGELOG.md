@@ -4,6 +4,47 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.9.0] - 2026-12-22
+
+### Changed
+
+- **The tools are spec-guard 0.38.0 and spec-graph 0.32.0**, pinned by the
+  setup, the CI template and the fixture. The CI job's steps and exit codes
+  are the same, and the feature specs, plans and tasks Spec Kit writes read
+  as they did.
+- **spec-guard 0.38.0 can turn the job's rules step red** over a constitution
+  or a document under `specs/` that passed:
+  - A `<!-- @...` comment left open over a rule is an `invalid-directive`,
+    whatever its kind, such as `<!-- @todo` or a requirement's
+    `<!-- @spec-item`, and so is a rule with no `-->` after it. The rules it
+    took in were not read before. Close it with `-->`, and a quote left open
+    in it, where the finding says. A `<!-- @todo` that names `<!-- @assert`
+    in its prose is refused too: name `@assert` without its `<!--`.
+  - A rule after an escaped example with no `-->` of its own, such as
+    `\<!-- @todo` in prose, is read now, and fails where the code breaks it.
+    Fix the code, or amend the rule.
+  - One rule stops without a finding: one with a code span between its
+    escaped `<!--` and its `@`. Search for it, and write a rule that is
+    meant without the backslash and the code span.
+- **spec-graph 0.32.0 changes what a project that added `registers` to the
+  template's `.spec-graph.json` sees**; the template configures none:
+  - `spec-graph check` warns of a register in `registers.files` it did not
+    read, `unread-register`, and of a table line in a register it counted no
+    row on, `uncounted-register-row`. The template's job does not run
+    `--strict`, so these warn and do not fail it.
+  - A release step, `check --release`, fails on both, whatever
+    `.spec-graph.json` or a baseline says, so one that passed can fail. Give
+    the register back to the run, give each row a key of its own, leave an
+    empty line under each table, and move a table that is no register's out
+    of the file, or pass `--rule <rule>=off` in the release step itself.
+    `duplicate-key` keeps its configured severity there again, and a row
+    left out for its key fails the step as `uncounted-register-row`.
+  - A pattern in `registers.files` led by `**` now matches under
+    `node_modules/`, `vendor/`, `build/`, `dist/` and the other directories
+    the walk skips by default: keep a copy there out with
+    `!**/<directory>/**` in `registers.files`, such as
+    `!**/node_modules/**`.
+
 ## [0.8.0] - 2026-12-20
 
 ### Changed
