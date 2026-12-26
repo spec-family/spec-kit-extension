@@ -4,6 +4,39 @@ All notable changes to this extension are documented here. The version is
 `extension.yml`'s, and each release is the tag `v<version>`, whose archive is
 what Spec Kit installs.
 
+## [0.10.0] - 2026-12-27
+
+### Changed
+
+- **The tools are spec-guard 0.39.0 and spec-graph 0.32.1**, pinned by the
+  setup, the CI template and the fixture. The CI job's steps and exit codes
+  are the same, and the feature specs, plans and tasks Spec Kit writes read
+  as they did.
+- **spec-guard 0.39.0 can turn the job's rules step red** over code that
+  passed, where a rule of the constitution, a spec or an ADR now finds code
+  that was taken for a part of a comment or a string:
+  - A line comment ends where its language ends a line: at a lone CR in most
+    languages, at U+2028 and U+2029 too in JavaScript and TypeScript, and at
+    those and U+0085 in C#. The code after it is read. Where the compilers of
+    a language disagree, as those of C, C++ and SQL do, the text after a lone
+    CR counts as code.
+  - A JavaScript or TypeScript string that a backslash continues over a CRLF
+    is read to its end, and the code after it is read as code.
+  - An apostrophe in a C# directive, as in `#region it's`, no longer hides
+    each `using` below it from an import rule.
+  - A `min` or an `expected` fails where only a `#` comment in a script whose
+    `#!` line runs `php` met it, or an empty match after a lone CR that ends
+    the file.
+
+  Remove what the rule finds or, where it may stay, raise the `expected`, the
+  `max` or the baseline entry that did not count it. If your compiler reads
+  the text after such a character as comment, delete the character, which
+  most editors do not show; do not turn it into a line end, which makes the
+  text code. Lower a `min` or an `expected` that now fails, or name what the
+  code has.
+- **spec-graph 0.32.1 changes no finding.** It mends how long a run can take,
+  and finds the same markers at the same places.
+
 ## [0.9.0] - 2026-12-22
 
 ### Changed
